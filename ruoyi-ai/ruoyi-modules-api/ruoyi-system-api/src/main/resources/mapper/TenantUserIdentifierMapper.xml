@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="org.ruoyi.system.mapper.TenantUserIdentifierMapper">
+
+        <!-- 通用查询结果列 -->
+        <sql id="Base_Column_List">
+                id, user_id, type, identifier, create_time, parent_user_id
+        </sql>
+
+        <!-- 根据用户ID查询identifier -->
+        <select id="selectIdentifierByUserId" resultType="java.lang.String">
+                SELECT identifier FROM tenant_user_identifier WHERE user_id = #{userId} LIMIT 1
+        </select>
+
+        <!-- 统计parent_user_id等于指定用户ID的记录总数 -->
+        <select id="countByParentUserId" resultType="java.lang.Long">
+                SELECT COUNT(*) FROM tenant_user_identifier WHERE parent_user_id = #{parentUserId}
+        </select>
+
+        <!-- 统计parent_invite_code等于指定identifier的记录总数 -->
+        <select id="countByParentInviteCode" resultType="java.lang.Long">
+                SELECT COUNT(*) FROM tenant_user_identifier WHERE parent_invite_code = #{parentInviteCode}
+        </select>
+        <select id="selectInviteInfo" resultType="org.ruoyi.system.domain.TenantUserIdentifier">
+                SELECT * FROM tenant_user_identifier WHERE parent_invite_code = #{parentInviteCode}
+        </select>
+
+</mapper>
